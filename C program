@@ -1,0 +1,57 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <unistd.h> // For sleep()
+
+#define NUM_STOCKS 5
+
+struct Stock {
+    char name[10];
+    double price;
+};
+
+// Function to update stock price randomly
+void updatePrice(struct Stock *s) {
+    double changePercent = ((rand() % 4001) - 2000) / 100000.0; // -2% to +2%
+    s->price += s->price * changePercent;
+    if (s->price < 0) s->price = 0.01; // Prevent negative price
+}
+
+// Function to display stock data
+void displayStocks(struct Stock stocks[], int n) {
+    printf("=====================================\n");
+    printf("        REAL-TIME STOCK TICKER       \n");
+    printf("=====================================\n");
+    printf("%-10s | %-10s\n", "STOCK", "PRICE ($)");
+    printf("-------------------------------------\n");
+    for (int i = 0; i < n; i++) {
+        printf("%-10s | %-10.2f\n", stocks[i].name, stocks[i].price);
+    }
+    printf("-------------------------------------\n");
+}
+
+int main() {
+    srand(time(0));
+
+    struct Stock stocks[NUM_STOCKS] = {
+        {"AAPL", 180.00},
+        {"GOOG", 2800.00},
+        {"TSLA", 750.00},
+        {"AMZN", 3400.00},
+        {"META", 320.00}
+    };
+
+    while (1) {
+        system("clear"); // Use "cls" on Windows instead of "clear"
+        displayStocks(stocks, NUM_STOCKS);
+
+        // Update each stock’s price
+        for (int i = 0; i < NUM_STOCKS; i++) {
+            updatePrice(&stocks[i]);
+        }
+
+        sleep(2); // Refresh every 2 seconds
+    }
+
+    return 0;
+}
